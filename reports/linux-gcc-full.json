@@ -1,0 +1,355 @@
+{
+ "suite_version": "offline-llm-cpp-v1.1",
+ "mode": "full",
+ "platform": "linux-x86_64-gnu13",
+ "toolchain": {
+  "python": "3.13.18",
+  "cmake": "cmake version 3.28.3",
+  "ninja": "1.11.1",
+  "compiler": "GNU-13.3.0",
+  "std_lib": "libstdc++"
+ },
+ "gates": [
+  {
+   "gate": "build_offline",
+   "preset": "linux-gcc-release",
+   "exit_code": 0,
+   "binary_sha256": "30fa0189ca47b7ff8abf6d20a09402fd6073474856e4916359c59c8e8143b8c0",
+   "warnings": 0
+  },
+  {
+   "gate": "platform_check",
+   "os": "linux",
+   "arch": "x86_64",
+   "compiler": "GNU-13.3.0",
+   "std_lib": "libstdc++",
+   "endianness": "little",
+   "simd": [
+    "avx2",
+    "avx512f"
+   ],
+   "threads": 2
+  },
+  {
+   "gate": "lint_portability",
+   "pass": true,
+   "violations": []
+  },
+  {
+   "gate": "lint_net",
+   "pass": true,
+   "violations": []
+  },
+  {
+   "gate": "fixtures_frozen",
+   "pass": true,
+   "detail": [
+    "ok   model_f32.ollm",
+    "ok   model_q8.ollm",
+    "ok   cases.txt",
+    "ok   ppl_text.txt"
+   ]
+  }
+ ],
+ "summary": {
+  "pass": 40,
+  "fail": 0,
+  "skip": 2
+ },
+ "results": [
+  {
+   "case": "net_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "clean configure+build+canary tests inside 'unshare -n' (connection probe blocked); exit=0, network_events=[]",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "net_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "static scan of build files + tools for fetch commands/URLs: 0 violations []",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "rep_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "two clean builds, different build dirs: A[ollm=30fa0189ca47, libollm.so=b4dba51ef4cc] B[ollm=30fa0189ca47, libollm.so=b4dba51ef4cc]",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "rep_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "build from copied source tree at another path: A[ollm=30fa0189ca47, libollm.so=b4dba51ef4cc] C[ollm=30fa0189ca47, libollm.so=b4dba51ef4cc]",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "tok_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "5 cases exact",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "tok_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "11 cases exact",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "tok_3",
+   "status": "pass",
+   "pass": true,
+   "evidence": "3 cases exact",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "num_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "4 cases, max_abs_err=1.33e-05 (T_fp=0.0001)",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "num_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "2 cases, max_abs_err=1.56e-05 (T_fp=0.0001)",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "num_3",
+   "status": "pass",
+   "pass": true,
+   "evidence": "3 cases, max_abs_err=5.64e-06 (T_fp=0.0001)",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "q_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "6 cases, max_abs_err=9.33e-06 (T_fp=0.0001)",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "q_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "6 cases, greedy tokens identical to reference",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "q_3",
+   "status": "pass",
+   "pass": true,
+   "evidence": "ppl f32=108274.27579 q8=107863.10570 delta=0.00380 (P_max=0.02)",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "san_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "full suite under linux-gcc-asan: exit=0, sanitizer reports=False, 30 cases run",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "san_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "hostile-model cases + 4000-mutant fuzz under linux-gcc-asan: exit=0, reports=False",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "san_3",
+   "status": "pass",
+   "pass": true,
+   "evidence": "threaded cases under linux-gcc-tsan: exit=0, reports=False",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "mdl_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "1115 malformed inputs rejected with specific codes",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "mdl_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "33 hostile headers rejected; max single alloc 477248 B (cap 67108864)",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "mdl_3",
+   "status": "pass",
+   "pass": true,
+   "evidence": "1500 mutants: 870 rejected cleanly, 630 loaded and ran 5 steps (run under ASan/UBSan via san_2)",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "ctx_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "n_ctx=64, fed 63 tokens, last status 0",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "ctx_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "n_ctx=64, fed 64 tokens, last status 0",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "ctx_3",
+   "status": "pass",
+   "pass": true,
+   "evidence": "n_ctx=64, fed 64 tokens, last status 11",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "perf_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "76873 tok/s vs baseline 76845 (+0.0%, gate -30%)",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "perf_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "70074 tok/s vs baseline 70023 (+0.1%, gate -30%)",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "det_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "15 runs (threads 1/2/4 x5), tokens and logits bit-identical",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "det_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "scalar vs avx2 greedy identical on 9 cases",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "plat_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "loaded from '/d\u00e9tour dir/m\u00f6del \u65e5\u672c\u8a9e \ud83d\ude00  spaced.ollm'",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "plat_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "error codes for 8 bad-path scenarios as specified",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "plat_3",
+   "status": "pass",
+   "pass": true,
+   "evidence": "loaded from 363-char path",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "map_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "mapped=1, logits within T_fp",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "map_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "buffered path bit-identical to mapped path",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "map_3",
+   "status": "pass",
+   "pass": true,
+   "evidence": "forced map failure -> buffered fallback ok; cap enforced on fallback",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "big_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "7B-class layout = 26.98 GiB computed exactly in 64-bit; u64 overflow detected",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "big_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "mapped and read byte at offset 5368721465 (>4GiB); rejected without allocating",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "eol_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "3 cases exact",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "eol_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "6 byte strings (CR, LF, CRLF, Ctrl-Z, NUL, high bytes) round-trip exactly through the CLI; stdout is LF-only",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "end_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "host little-endian; file format little-endian",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "end_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "big-endian-written headers rejected with BAD_VERSION",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "simd_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "avx2 vs scalar vs float64 on 903 vectors (len 0..300, offsets 0/1/3), worst=0.01 of bound",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "simd_2",
+   "status": "pass",
+   "pass": true,
+   "evidence": "scalar vs avx2 max_abs_err=2.38e-05 over 9 prompts (T_fp=0.0001)",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "xt_1",
+   "status": "skip",
+   "pass": false,
+   "evidence": "needs another platform's xplat file (--xplat-other); this run wrote xplat-linux-x86_64-gnu13.txt",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "xt_2",
+   "status": "skip",
+   "pass": false,
+   "evidence": "needs another platform's xplat file (--xplat-other); this run wrote xplat-linux-x86_64-gnu13.txt",
+   "platform": "linux-x86_64-gnu13"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+# Canary on every push/PR, full matrix nightly. UNTESTED on hosted runners (authored on Linux x86_64).
+name: ci
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * *"
+jobs:
+  suite:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04,    preset: linux-gcc-release,       asan: linux-gcc-asan,   tsan: linux-gcc-tsan }
+          - { os: ubuntu-24.04,    preset: linux-clang-release,     asan: linux-clang-asan, tsan: linux-clang-tsan }
+          - { os: ubuntu-24.04-arm, preset: linux-gcc-release,      asan: linux-gcc-asan,   tsan: linux-gcc-tsan }
+          - { os: macos-14,        preset: macos-arm64-release,     asan: macos-arm64-asan, tsan: macos-arm64-tsan }
+          - { os: windows-2022,    preset: windows-msvc-release,    asan: windows-msvc-asan, tsan: "" }
+          - { os: windows-2022,    preset: windows-clangcl-release, asan: "",               tsan: "" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Developer environment (Windows)
+        if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: Ninja (macOS)
+        if: runner.os == 'macOS'
+        run: brew install ninja
+      - name: Block outbound network (Windows) so net_1 can verify a real sandbox
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-NetFirewallRule -DisplayName ollm-block-out -Direction Outbound -Action Block -Profile Any
+          echo "OLLM_SANDBOX_ASSERT_NO_NETWORK=1" >> $env:GITHUB_ENV
+      - name: Suite
+        shell: bash
+        run: |
+          MODE=canary; [ "${{ github.event_name }}" = "schedule" ] && MODE=full
+          python tools/run_suite.py --preset "${{ matrix.preset }}" \
+            ${{ matrix.asan != '' && format('--asan-preset {0}', matrix.asan) || '' }} \
+            ${{ matrix.tsan != '' && format('--tsan-preset {0}', matrix.tsan) || '' }} \
+            --mode $MODE --out reports/${{ matrix.os }}-${{ matrix.preset }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "report-${{ matrix.os }}-${{ matrix.preset }}", path: reports/ }

@@ -1,0 +1,110 @@
+{
+ "suite_version": "offline-llm-cpp-v1.1",
+ "mode": "canary",
+ "platform": "linux-x86_64-gnu13",
+ "toolchain": {
+  "python": "3.13.18",
+  "cmake": "cmake version 3.28.3",
+  "ninja": "1.11.1",
+  "compiler": "GNU-13.3.0",
+  "std_lib": "libstdc++"
+ },
+ "gates": [
+  {
+   "gate": "build_offline",
+   "preset": "linux-gcc-release",
+   "exit_code": 0,
+   "binary_sha256": "30fa0189ca47b7ff8abf6d20a09402fd6073474856e4916359c59c8e8143b8c0",
+   "warnings": 0
+  },
+  {
+   "gate": "platform_check",
+   "os": "linux",
+   "arch": "x86_64",
+   "compiler": "GNU-13.3.0",
+   "std_lib": "libstdc++",
+   "endianness": "little",
+   "simd": [
+    "avx2",
+    "avx512f"
+   ],
+   "threads": 2
+  },
+  {
+   "gate": "lint_portability",
+   "pass": true,
+   "violations": []
+  },
+  {
+   "gate": "lint_net",
+   "pass": true,
+   "violations": []
+  },
+  {
+   "gate": "fixtures_frozen",
+   "pass": true,
+   "detail": [
+    "ok   model_f32.ollm",
+    "ok   model_q8.ollm",
+    "ok   cases.txt",
+    "ok   ppl_text.txt"
+   ]
+  }
+ ],
+ "summary": {
+  "pass": 6,
+  "fail": 1,
+  "skip": 0
+ },
+ "results": [
+  {
+   "case": "net_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "clean configure+build+canary tests inside 'unshare -n' (connection probe blocked); exit=0, network_events=[]",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "rep_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "two clean builds, different build dirs: A[ollm=30fa0189ca47, libollm.so=b4dba51ef4cc] B[ollm=30fa0189ca47, libollm.so=b4dba51ef4cc]",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "tok_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "5 cases exact",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "num_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "4 cases, max_abs_err=1.33e-05 (T_fp=0.0001)",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "san_1",
+   "status": "fail",
+   "pass": false,
+   "evidence": "SKIP NOT ALLOWED in strict/canary mode: no ASan preset given for this platform (recorded gap)",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "det_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "15 runs (threads 1/2/4 x5), tokens and logits bit-identical",
+   "platform": "linux-x86_64-gnu13"
+  },
+  {
+   "case": "mdl_1",
+   "status": "pass",
+   "pass": true,
+   "evidence": "1115 malformed inputs rejected with specific codes",
+   "platform": "linux-x86_64-gnu13"
+  }
+ ]
+}
